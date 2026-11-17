@@ -12,12 +12,30 @@
 
     <!-- Підключаємо наш власний CSS -->
     <link rel="stylesheet" href="{% static 'main/css/main.css' %}">
+    <link rel="stylesheet" href="{% static 'main/css/search.css' %}">
     <link rel="stylesheet" href="{% static 'media/css/MediaDetailsView.css' %}">
+
 
 
 </head>
 <body>
-{% block content %}
+
+
+<header class="site-header">
+    <div class="site-header__inner">
+        <a href="{% url 'main:main' %}" class="site-header__logo">WhatToWatch</a>
+
+        <form class="search-form" method="GET" action="{% url 'main:search' %}" role="search">
+            <i class="bi bi-search search-form__icon"></i>
+            <input class="search-form__input" type="search" name="q"
+                   value="{{ query|default:'' }}"
+                   placeholder="Фільм, серіал або аніме..." aria-label="Пошук">
+            <button class="search-form__button" type="submit">Шукати</button>
+        </form>
+    </div>
+</header>
+
+    {% block content %}
 {% include main.html %}
 {% endblock %}
 </body>

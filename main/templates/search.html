@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Пошук — WhatToWatch{% endblock %}
+
+{% block content %}
+<main class="search-page">
+    {% if query %}
+        <h1 class="search-page__title">Результати пошуку</h1>
+        <p class="search-page__subtitle">За запитом «{{ query }}»</p>
+
+        {% if results %}
+            <div class="search-grid">
+                {% for media in results %}
+                    <a href="{% url 'media:media_details' media.slug %}" class="search-card">
+                        <div class="search-card__poster">
+                            {% if media.cover_image %}
+                                <img class="search-card__img" src="{{ media.cover_image.url }}" alt="{{ item.title }}">
+                            {% else %}
+                                <div class="search-card__placeholder">
+                                    <i class="bi bi-film"></i>
+                                </div>
+                            {% endif %}
+                        </div>
+                        <div class="search-card__body">
+                            <h2 class="search-card__title">{{ media.title }}</h2>
+                            <p class="search-card__year">{{ media.year }}</p>
+                        </div>
+                    </a>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="search-empty">
+                <i class="bi bi-search search-empty__icon"></i>
+                <p class="search-empty__text">Нічого не знайдено</p>
+                <p class="search-empty__hint">Спробуйте іншу назву або перевірте написання.</p>
+            </div>
+        {% endif %}
+    {% else %}
+        <div class="search-empty">
+            <i class="bi bi-film search-empty__icon"></i>
+            <p class="search-empty__hint">Введіть назву, щоб знайти фільм, серіал або аніме.</p>
+        </div>
+    {% endif %}
+</main>
+{% endblock %}
