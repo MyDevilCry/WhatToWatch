@@ -1,0 +1,172 @@
+:root {
+    --cat-bg-card: #17171f;
+    --cat-bg-soft: #1d1d28;
+    --cat-border: #2a2a38;
+    --cat-text: #f1f1f5;
+    --cat-muted: #8b8b9c;
+    --cat-accent: #6c5ce7;
+    --cat-accent-hover: #7f71f0;
+    --cat-radius: 14px;
+}
+
+/* ---------- Сторінка ---------- */
+.catalog {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px 64px;
+    color: var(--cat-text);
+}
+
+.catalog__head {
+    margin-bottom: 32px;
+}
+
+.catalog__eyebrow {
+    margin: 0 0 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cat-accent);
+}
+
+.catalog__title {
+    margin: 0;
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+/* ---------- Сітка ---------- */
+.catalog__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 26px;
+}
+
+/* ---------- Картка ---------- */
+.movie-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--cat-bg-card);
+    border: 1px solid var(--cat-border);
+    border-radius: var(--cat-radius);
+    overflow: hidden;
+    text-decoration: none;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.movie-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--cat-accent);
+    box-shadow: 0 14px 30px rgba(108, 92, 231, 0.28);
+}
+
+.movie-card__poster {
+    position: relative;
+    aspect-ratio: 2 / 3;
+    background: var(--cat-bg-soft);
+    overflow: hidden;
+}
+
+.movie-card__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.movie-card:hover .movie-card__img {
+    transform: scale(1.05);
+}
+
+.movie-card__placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.6rem;
+    color: var(--cat-muted);
+}
+
+.movie-card__badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 4px 10px;
+    background: rgba(15, 15, 22, 0.78);
+    backdrop-filter: blur(6px);
+    border: 1px solid var(--cat-border);
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--cat-text);
+}
+
+.movie-card__body {
+    padding: 12px 14px 16px;
+}
+
+.movie-card__title {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--cat-text);
+}
+
+/* ---------- Порожній стан ---------- */
+.catalog__empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 72px 20px;
+    color: var(--cat-muted);
+}
+
+.catalog__empty-icon {
+    font-size: 3rem;
+}
+
+/* ---------- Пагінація ---------- */
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 48px;
+}
+
+.pagination__link {
+    padding: 10px 20px;
+    background: var(--cat-bg-soft);
+    border: 1px solid var(--cat-border);
+    border-radius: 999px;
+    color: var(--cat-text);
+    text-decoration: none;
+    font-weight: 600;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.pagination__link:hover {
+    background: var(--cat-accent);
+    border-color: var(--cat-accent);
+}
+
+.pagination__current {
+    color: var(--cat-muted);
+    font-size: 0.95rem;
+}
+
+/* ---------- Мобільні ---------- */
+@media (max-width: 576px) {
+    .catalog__title {
+        font-size: 1.7rem;
+    }
+
+    .catalog__grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+}

@@ -8,13 +8,13 @@
         <h1 class="search-page__title">Результати пошуку</h1>
         <p class="search-page__subtitle">За запитом «{{ query }}»</p>
 
-        {% if results %}
+        {% if page_obj %}
             <div class="search-grid">
-                {% for media in results %}
+                {% for media in page_obj %}
                     <a href="{% url 'media:media_details' media.slug %}" class="search-card">
                         <div class="search-card__poster">
                             {% if media.cover_image %}
-                                <img class="search-card__img" src="{{ media.cover_image.url }}" alt="{{ item.title }}">
+                                <img class="search-card__img" src="{{ media.cover_image.url }}" alt="{{ media.title }}">
                             {% else %}
                                 <div class="search-card__placeholder">
                                     <i class="bi bi-film"></i>

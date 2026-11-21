@@ -1,4 +1,4 @@
-
+from django.core.paginator import Paginator
 from django.views.generic import TemplateView
 
 from media.models import Movie, Anime, Series
@@ -15,6 +15,11 @@ class SearchView(TemplateView):
         series = list(Series.objects.filter(title__icontains=context["query"]))
         anime = list(Anime.objects.filter(title__icontains=context["query"]))
         all_media = movies + series + anime
-        context["results"] = all_media
 
+        paginator = Paginator(all_media, 5)
+        page_number = self.request.GET.get("page")
+        page_obj = paginator.get_page(page_number)
+        context["page_obj"] = page_obj
         return context
+
+

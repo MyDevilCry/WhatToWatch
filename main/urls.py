@@ -9,5 +9,5 @@ app_name = 'main'
 urlpatterns = [
     path('admin/', admin.site.urls),
     path("", views.MainView.as_view(), name="main"),
-    path('search/',SearchView.as_view(), name="search")
+    path('search/',SearchView.as_view(), name="search"),
 ]

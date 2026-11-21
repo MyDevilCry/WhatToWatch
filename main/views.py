@@ -22,3 +22,5 @@ class MainView(TemplateView):
         context["random_media"] = all_media[:10]
         return context
 
+
+

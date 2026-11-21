@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}Усі фільми — WhatToWatch{% endblock %}
+
+{% block content %}
+<main class="catalog">
+    <header class="catalog__head">
+        <p class="catalog__eyebrow">Колекція</p>
+        <h1 class="catalog__title">{{title}}</h1>
+    </header>
+    <div class="catalog__grid">
+        {% for media in media_list %}
+            <a href="{% url 'media:media_details' media.slug %}" class="movie-card">
+                <div class="movie-card__poster">
+                    {% if media.cover_image %}
+                        <img class="movie-card__img" src="{{ media.cover_image.url }}" alt="{{ movie.title }}" loading="lazy">
+                    {% else %}
+                        <div class="movie-card__placeholder">
+                            <i class="bi bi-film"></i>
+                        </div>
+                    {% endif %}
+                    {% if movie.year %}
+                        <span class="movie-card__badge">{{ media.year }}</span>
+                    {% endif %}
+                </div>
+                <div class="movie-card__body">
+                    <h2 class="movie-card__title">{{ media.title }}</h2>
+                </div>
+            </a>
+        {% empty %}
+            <div class="catalog__empty">
+                <i class="bi bi-film catalog__empty-icon"></i>
+                <p>Фільмів поки немає.</p>
+            </div>
+        {% endfor %}
+    </div>
+
+    {% if is_paginated %}
+        <nav class="pagination" aria-label="Сторінки">
+            {% if page_obj.has_previous %}
+                <a class="pagination__link" href="?page={{ page_obj.previous_page_number }}">← Назад</a>
+            {% endif %}
+            <span class="pagination__current">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+            {% if page_obj.has_next %}
+                <a class="pagination__link" href="?page={{ page_obj.next_page_number }}">Далі →</a>
+            {% endif %}
+        </nav>
+    {% endif %}
+</main>
+{% endblock %}

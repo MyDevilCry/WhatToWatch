@@ -21,7 +21,7 @@
                 <p class="section-label">01 / COLLECTION</p>
                 <h2>Фільми</h2>
             </div>
-            <a href="#" class="view-all">All movies</a>
+            <a href="{% url 'media:movie_list'  %}" class="view-all">All movies</a>
         </div>
         <div class="media-scroll-container">
             {% for movie in Movies %}
@@ -54,7 +54,7 @@
                 <p class="section-label">02 / COLLECTION</p>
                 <h2>Серіали</h2>
             </div>
-            <a href="#" class="view-all">Всі серіали</a>
+            <a href="{% url 'media:series_list'  %}" class="view-all">Всі серіали</a>
         </div>
         <div class="media-scroll-container">
             {% for series in Series %}
@@ -87,7 +87,7 @@
                 <p class="section-label">03 / COLLECTION</p>
                 <h2>Аніме</h2>
             </div>
-            <a href="#" class="view-all">Все аніме</a>
+            <a href="{% url 'media:anime_list'  %}" class="view-all">Все аніме</a>
         </div>
         <div class="media-scroll-container">
             {% for anime in Anime %}
