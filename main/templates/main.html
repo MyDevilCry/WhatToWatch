@@ -8,9 +8,9 @@
     <!-- Банер -->
     <section class="welcome">
         <p class="eyebrow">YOUR PERSONAL MEDIA SPACE</p>
-        <h1>Твоя колекція.<br><span>Твои правила.</span></h1>
+        <h1>Your collection.<br><span>Your rules.</span></h1>
         <p class="welcome-text">
-            Фильмы, сериалы и аниме, которые стоит посмотреть.
+            Movies, TV shows, and anime worth watching.
         </p>
     </section>
 
@@ -19,7 +19,7 @@
         <div class="section-header">
             <div>
                 <p class="section-label">01 / COLLECTION</p>
-                <h2>Фільми</h2>
+                <h2>Movies</h2>
             </div>
             <a href="{% url 'media:movie_list'  %}" class="view-all">All movies</a>
         </div>
@@ -42,7 +42,7 @@
                     </div>
                 </div>
             {% empty %}
-                <p class="empty-text">Фільмів поки немає.</p>
+                <p class="empty-text">There are no movies yet.</p>
             {% endfor %}
         </div>
     </section>
@@ -52,9 +52,9 @@
         <div class="section-header">
             <div>
                 <p class="section-label">02 / COLLECTION</p>
-                <h2>Серіали</h2>
+                <h2>Series</h2>
             </div>
-            <a href="{% url 'media:series_list'  %}" class="view-all">Всі серіали</a>
+            <a href="{% url 'media:series_list'  %}" class="view-all">All series</a>
         </div>
         <div class="media-scroll-container">
             {% for series in Series %}
@@ -75,7 +75,7 @@
                     </div>
                 </div>
             {% empty %}
-                <p class="empty-text">Серіалів поки немає.</p>
+                <p class="empty-text">There are no TV series yet.</p>
             {% endfor %}
         </div>
     </section>
@@ -85,9 +85,9 @@
         <div class="section-header">
             <div>
                 <p class="section-label">03 / COLLECTION</p>
-                <h2>Аніме</h2>
+                <h2>Anime</h2>
             </div>
-            <a href="{% url 'media:anime_list'  %}" class="view-all">Все аніме</a>
+            <a href="{% url 'media:anime_list'  %}" class="view-all">All anime</a>
         </div>
         <div class="media-scroll-container">
             {% for anime in Anime %}
@@ -108,7 +108,7 @@
                     </div>
                 </div>
             {% empty %}
-                <p class="empty-text">Аніме поки немає.</p>
+                <p class="empty-text">There are no anime yet.</p>
             {% endfor %}
         </div>
     </section>
@@ -118,7 +118,7 @@
         <div class="section-header">
             <div>
                 <p class="section-label">04 / RECOMMENDATIONS</p>
-                <h2>Випадкові рекомендації</h2>
+                <h2>Random Recommendations</h2>
             </div>
         </div>
         <div class="media-grid">

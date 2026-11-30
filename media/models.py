@@ -68,5 +68,6 @@ class Movie(BaseModel):
 
         super().save(*args, **kwargs)
 
+
     def __str__(self):
         return self.title

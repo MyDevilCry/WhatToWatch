@@ -5,8 +5,8 @@
 {% block content %}
 <main class="search-page">
     {% if query %}
-        <h1 class="search-page__title">Результати пошуку</h1>
-        <p class="search-page__subtitle">За запитом «{{ query }}»</p>
+        <h1 class="search-page__title">Search Results</h1>
+        <p class="search-page__subtitle">For the query «{{ query }}»</p>
 
         {% if page_obj %}
             <div class="search-grid">
@@ -31,14 +31,14 @@
         {% else %}
             <div class="search-empty">
                 <i class="bi bi-search search-empty__icon"></i>
-                <p class="search-empty__text">Нічого не знайдено</p>
+                <p class="search-empty__text">Nothing found</p>
                 <p class="search-empty__hint">Спробуйте іншу назву або перевірте написання.</p>
             </div>
         {% endif %}
     {% else %}
         <div class="search-empty">
             <i class="bi bi-film search-empty__icon"></i>
-            <p class="search-empty__hint">Введіть назву, щоб знайти фільм, серіал або аніме.</p>
+            <p class="search-empty__hint">Enter a title to find a movie, series, or anime.</p>
         </div>
     {% endif %}
 </main>

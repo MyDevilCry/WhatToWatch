@@ -3,7 +3,7 @@ from typing import ClassVar
 from django.contrib import admin
 from django.contrib.contenttypes.admin import GenericTabularInline
 
-from main.models import Genre, Season, Country
+from main.models import Genre, Season, Country, Person
 from media.models import Anime, Movie, Series
 
 class SeasonInLine(GenericTabularInline):
@@ -11,6 +11,11 @@ class SeasonInLine(GenericTabularInline):
     ct_field = 'content_type'
     ct_fk_field = 'object_id'
     extra = 1
+
+@admin.register(Person)
+class PersonAdmin(admin.ModelAdmin):
+    search_fields = ("name",)
+
 
 @admin.register(Genre)
 class GenreAdmin(admin.ModelAdmin):

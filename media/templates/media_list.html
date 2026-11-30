@@ -5,7 +5,7 @@
 {% block content %}
 <main class="catalog">
     <header class="catalog__head">
-        <p class="catalog__eyebrow">Колекція</p>
+        <p class="catalog__eyebrow">Collection</p>
         <h1 class="catalog__title">{{title}}</h1>
     </header>
     <div class="catalog__grid">
@@ -30,7 +30,7 @@
         {% empty %}
             <div class="catalog__empty">
                 <i class="bi bi-film catalog__empty-icon"></i>
-                <p>Фільмів поки немає.</p>
+                <p>There are no movies yet.</p>
             </div>
         {% endfor %}
     </div>
@@ -38,11 +38,11 @@
     {% if is_paginated %}
         <nav class="pagination" aria-label="Сторінки">
             {% if page_obj.has_previous %}
-                <a class="pagination__link" href="?page={{ page_obj.previous_page_number }}">← Назад</a>
+                <a class="pagination__link" href="?page={{ page_obj.previous_page_number }}">← Back</a>
             {% endif %}
             <span class="pagination__current">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
             {% if page_obj.has_next %}
-                <a class="pagination__link" href="?page={{ page_obj.next_page_number }}">Далі →</a>
+                <a class="pagination__link" href="?page={{ page_obj.next_page_number }}">Next →</a>
             {% endif %}
         </nav>
     {% endif %}

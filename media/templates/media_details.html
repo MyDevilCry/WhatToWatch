@@ -40,6 +40,34 @@
                     {% endfor %}
                 </p>
             </div>
+            <div class="media-people">
+    <h3 class="media-people__title">Режисери</h3>
+    <div class="media-people__chips">
+        {% for person in media.directors.all %}
+            <span class="person-chip">{{ person.name }}</span>
+        {% empty %}
+            <span class="media-people__empty">Не вказано</span>
+        {% endfor %}
+    </div>
+
+    <h3 class="media-people__title">У ролях</h3>
+    <div class="person-grid">
+        {% for person in media.actors.all %}
+            <div class="person-card">
+                <div class="person-card__photo">
+                    {% if person.photo %}
+                        <img src="{{ person.photo.url }}" alt="{{ person.name }}">
+                    {% else %}
+                        <i class="bi bi-person-fill"></i>
+                    {% endif %}
+                </div>
+                <span class="person-card__name">{{ person.name }}</span>
+            </div>
+        {% empty %}
+            <span class="media-people__empty">Не вказано</span>
+        {% endfor %}
+    </div>
+</div>
 
             {% if media.description %}
                 <div class="media-description-block">

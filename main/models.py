@@ -6,6 +6,7 @@ from django.contrib.contenttypes.models import ContentType
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 
+from main.services import fetch_movie_data_from_tmdb, fetch_credits_data_from_tmdb
 
 
 def media_cover_path(instance, filename):
@@ -29,6 +30,14 @@ class Genre(models.Model):
     def __str__(self):
         return self.name
 
+class Person(models.Model):
+    name = models.CharField(
+        max_length=100,
+    )
+
+    def __str__(self):
+        return self.name
+
 
 class Country(models.Model):
     name = models.CharField(max_length=100,unique=True,db_index=True,verbose_name="Назва країни")
@@ -45,6 +54,8 @@ class BaseModel(models.Model):
         max_length=100, verbose_name="Назва", db_index=True
     )
     genre = models.ManyToManyField(Genre, verbose_name="Жанр")
+    actors = models.ManyToManyField(Person,verbose_name='Актори',related_name="%(class)s_actor",blank=True)
+    directors = models.ManyToManyField(Person,verbose_name='Режисери', related_name="%(class)s_director",blank=True)
     description = models.TextField(
         max_length=5000, blank=True, null=True, verbose_name="Опис"
     )
@@ -63,6 +74,36 @@ class BaseModel(models.Model):
 
     class Meta:
         abstract = True
+
+    def fill_credits(self):
+        if self.actors.exists():
+            return None
+        found = fetch_movie_data_from_tmdb(self.title,self.year)
+        if not found:
+            return None
+        tmdb = found['id']
+        media_type = found['media_type']
+
+        credits_data = fetch_credits_data_from_tmdb(tmdb, media_type)
+        if not credits_data:
+            return None
+
+        for name in credits_data["actors"]:
+            person, created = Person.objects.get_or_create(name=name)
+            self.actors.add(person)
+
+        for director_name in credits_data["directors"]:
+            person, created = Person.objects.get_or_create(name=director_name)
+            self.directors.add(person)
+        return None
+
+    def save(self, *args, **kwargs):
+        super().save(*args, **kwargs)
+        self.fill_credits()
+
+
+
+
 
 class Season(models.Model):
     content_type = models.ForeignKey(ContentType, on_delete=models.CASCADE)
