@@ -125,3 +125,27 @@
 .season-episodes {
     color: #aaa;
 }
+
+.media-actions { margin: 16px 0; }
+
+.favorite-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border: 1px solid #2a2a35;
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    font-size: 0.95rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.favorite-btn:hover { background: #2a2a35; }
+
+.favorite-btn--active {
+    border-color: #e50914;
+    color: #e50914;
+}

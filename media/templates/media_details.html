@@ -22,6 +22,26 @@
 
             <div class="media-meta">
                 <span class="media-year-badge">{{ media.year }}</span>
+                <div class="media-actions">
+    {% if user.is_authenticated %}
+        <form method="post" action="{% url 'media:toggle_favorite' media.slug %}">
+            {% csrf_token %}
+            {% if in_collection %}
+                <button type="submit" class="favorite-btn favorite-btn--active">
+                    <i class="bi bi-bookmark-check-fill"></i> Видалити з профілю
+                </button>
+            {% else %}
+                <button type="submit" class="favorite-btn">
+                    <i class="bi bi-bookmark-plus"></i> Додати до профілю
+                </button>
+            {% endif %}
+        </form>
+    {% else %}
+        <a class="favorite-btn" href="{% url 'user:login' %}?next={{ request.path }}">
+            <i class="bi bi-bookmark-plus"></i> Увійдіть, щоб додати
+        </a>
+    {% endif %}
+</div>
                 {% if media.anime_type %}
                     <span class="media-type-badge">{{ media.get_anime_display_type|default:media.anime_type }}</span>
                 {% endif %}
