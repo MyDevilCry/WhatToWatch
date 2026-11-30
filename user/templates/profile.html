@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block content %}
+<main class="profile-page">
+
+    <form method="post" action="{% url 'user:avatar_update' %}"
+      enctype="multipart/form-data" class="avatar-form">
+    {% csrf_token %}
+    <label for="avatar-input" class="profile-header__avatar" title="Change the avatar">
+        {% if user.image %}
+            <img src="{{ user.image.url }}" alt="{{ user.username }}">
+        {% else %}
+            <i class="bi bi-person-fill"></i>
+        {% endif %}
+        <span class="avatar-overlay"><i class="bi bi-camera-fill"></i></span>
+    </label>
+    <input type="file" name="image" id="avatar-input" accept="image/*" hidden
+           onchange="this.form.submit()">
+</form>
+
+        <div class="profile-header__info">
+            <h1 class="profile-header__name">{{ user.username }}</h1>
+            <p class="profile-header__bio">
+                {% if user.bio %}{{ user.bio }}{% else %}Tell us a little about yourself and your favorite genres.{% endif %}
+            </p>
+        </div>
+
+        <form method="post" action="{% url 'user:logout' %}" class="profile-header__logout">
+            {% csrf_token %}
+            <button type="submit" class="profile-btn">Log Out</button>
+        </form>
+    </section>
+
+    <section class="profile-collection">
+        <h2 class="profile-collection__title">Моя колекція</h2>
+
+        <div class="profile-toolbar">
+            <nav class="profile-tabs">
+                <a href="?type=all&sort={{ current_sort }}"
+                   class="profile-tab {% if current_type == 'all' or not current_type %}is-active{% endif %}">Усе</a>
+                <a href="?type=movies&sort={{ current_sort }}"
+                   class="profile-tab {% if current_type == 'movies' %}is-active{% endif %}">Фільми</a>
+                <a href="?type=series&sort={{ current_sort }}"
+                   class="profile-tab {% if current_type == 'series' %}is-active{% endif %}">Серіали</a>
+                <a href="?type=anime&sort={{ current_sort }}"
+                   class="profile-tab {% if current_type == 'anime' %}is-active{% endif %}">Аніме</a>
+            </nav>
+
+            <form method="get" class="profile-sort">
+                <input type="hidden" name="type" value="{{ current_type|default:'all' }}">
+                <label for="sort">Сортувати:</label>
+                <select name="sort" id="sort" onchange="this.form.submit()">
+                    <option value="title" {% if current_sort == 'title' %}selected{% endif %}>За назвою</option>
+                    <option value="-year" {% if current_sort == '-year' %}selected{% endif %}>Спочатку нові</option>
+                    <option value="year" {% if current_sort == 'year' %}selected{% endif %}>Спочатку старі</option>
+                    <option value="-added" {% if current_sort == '-added' %}selected{% endif %}>Нещодавно додані</option>
+                </select>
+                <noscript><button type="submit" class="profile-btn">Застосувати</button></noscript>
+            </form>
+        </div>
+
+        {% if items %}
+            <div class="profile-grid">
+                {% for item in items %}
+                    <a href="{% url 'media:media_details' item.slug %}" class="profile-card">
+                        <div class="profile-card__poster">
+                            {% if item.cover_image %}
+                                <img src="{{ item.cover_image.url }}" alt="{{ item.title }}">
+                            {% else %}
+                                <div class="profile-card__placeholder"><i class="bi bi-film"></i></div>
+                            {% endif %}
+                        </div>
+                        <div class="profile-card__body">
+                            <h3 class="profile-card__title">{{ item.title }}</h3>
+                            <span class="profile-card__year">{{ item.year }}</span>
+                        </div>
+                    </a>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="profile-empty">
+                <i class="bi bi-bookmark-heart"></i>
+                <h3>Тут поки порожньо</h3>
+                <p>Додавайте фільми, серіали й аніме, і вони з'являться тут.</p>
+            </div>
+        {% endif %}
+    </section>
+</main>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<main class="auth-page">
+    <div class="auth-card">
+        <h1 class="auth-card__title">Створити акаунт</h1>
+        <p class="auth-card__subtitle">Зареєструйтесь, щоб зберігати улюблене</p>
+
+        <form method="post" class="auth-form" novalidate>
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="auth-form__errors">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            {% for field in form %}
+                <div class="auth-form__field">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.help_text %}
+                        <div class="auth-form__help">{{ field.help_text|safe }}</div>
+                    {% endif %}
+                    {% for error in field.errors %}
+                        <div class="auth-form__error">{{ error }}</div>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="auth-form__btn">Зареєструватися</button>
+        </form>
+
+        <p class="auth-card__footer">
+            Вже є акаунт? <a href="{% url 'user:login' %}">Увійти</a>
+        </p>
+    </div>
+</main>
+{% endblock %}
