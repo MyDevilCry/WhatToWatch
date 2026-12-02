@@ -76,7 +76,8 @@ class BaseModel(models.Model):
         abstract = True
 
     def fill_credits(self):
-        if self.actors.exists():
+
+        if self.is_fetched:
             return None
         found = fetch_movie_data_from_tmdb(self.title,self.year)
         if not found:
@@ -95,7 +96,11 @@ class BaseModel(models.Model):
         for director_name in credits_data["directors"]:
             person, created = Person.objects.get_or_create(name=director_name)
             self.directors.add(person)
+
+        type(self).objects.filter(pk=self.pk).update(is_fetched=True)
+
         return None
+
 
     def save(self, *args, **kwargs):
         super().save(*args, **kwargs)

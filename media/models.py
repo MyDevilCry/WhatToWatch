@@ -18,6 +18,14 @@ class Series(BaseModel):
         verbose_name = 'Series'
         verbose_name_plural = 'Series'
 
+    def save(self, *args, **kwargs):
+        if not self.description:
+            api_data = fetch_movie_data_from_tmdb(self.title,self.year)
+            if api_data and api_data.get("description"):
+                self.description = api_data["description"]
+
+        super().save(*args, **kwargs)
+
     def __str__(self):
         return f"{self.title}({self.get_status_display()})"
 
@@ -37,7 +45,7 @@ class Anime(BaseModel):
 
     def save(self, *args, **kwargs):
         if not self.description:
-            api_data = fetch_anime_data_from_kitsu(self.title)
+            api_data = fetch_anime_data_from_kitsu(self.title,self.year)
             if api_data and api_data.get("description"):
                 self.description = api_data["description"]
 
@@ -62,7 +70,7 @@ class Movie(BaseModel):
 
     def save(self, *args, **kwargs):
         if not self.description:
-            api_data = fetch_movie_data_from_tmdb(self.title)
+            api_data = fetch_movie_data_from_tmdb(self.title,self.year)
             if api_data and api_data.get("description"):
                 self.description = api_data["description"]
 

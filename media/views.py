@@ -20,7 +20,7 @@ class MediaListView(ListView):
     context_object_name = "media_list"
     title = ""
 
-    paginate_by = 2
+    paginate_by = 10
     ordering = "title"
 
     def get_context_data(self,**kwargs):

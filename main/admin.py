@@ -41,6 +41,11 @@ class SeriesAdmin(admin.ModelAdmin):
     search_fields = ("title",)
     autocomplete_fields = ("genre",)
 
+    def save_related(self, request, form, formsets, change):
+        super().save_related(request, form, formsets, change)
+        form.instance.fill_credits()
+
+
 @admin.register(Movie)
 class MovieAdmin(admin.ModelAdmin):
     list_display = (
@@ -51,6 +56,10 @@ class MovieAdmin(admin.ModelAdmin):
     prepopulated_fields: ClassVar[dict[str, tuple[str, ...]]] = {"slug": ("title",)}
     search_fields = ("title",)
     autocomplete_fields = ("genre",)
+
+    def save_related(self, request, form, formsets, change):
+        super().save_related(request, form, formsets, change)
+        form.instance.fill_credits()
 
 
 @admin.register(Anime)
@@ -64,6 +73,10 @@ class AnimeAdmin(admin.ModelAdmin):
     prepopulated_fields: ClassVar[dict[str, tuple[str, ...]]] = {"slug": ("title",)}
     search_fields = ("title",)
     autocomplete_fields = ("genre",)
+
+    def save_related(self, request, form, formsets, change):
+        super().save_related(request, form, formsets, change)
+        form.instance.fill_credits()
 
     class Media:
         js = ('js/anime_toggle.js',)
