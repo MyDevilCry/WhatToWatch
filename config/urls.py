@@ -9,6 +9,7 @@ urlpatterns = [
     path('', include('main.urls',namespace='main')),
     path('', include("media.urls", namespace="media")),
     path('', include("user.urls", namespace="user")),
+    path('__debug__/', include("debug_toolbar.urls", namespace="debug_toolbar"))
 ]
 
 if settings.DEBUG:

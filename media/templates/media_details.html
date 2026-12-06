@@ -48,6 +48,19 @@
             </div>
 
             <div class="media-additional-info">
+
+                {% if media.duration_minutes %}
+    <p><strong>Тривалість:</strong> {{ media.duration_minutes }} хв</p>
+        {% endif %}
+
+            <p><strong>Країна:</strong>
+            {% for c in media.country.all %}
+            <span class="genre-tag">{{ c.name }}</span>
+            {% empty %}
+        Не вказано
+        {% endfor %}
+        </p>
+
                 {% if media.studio %}
                     <p><strong>Студія:</strong> {{ media.studio }}</p>
                 {% endif %}
