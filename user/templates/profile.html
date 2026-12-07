@@ -70,9 +70,14 @@
                                 <div class="profile-card__placeholder"><i class="bi bi-film"></i></div>
                             {% endif %}
                         </div>
-                        <div class="profile-card__body">
-                            <h3 class="profile-card__title">{{ item.title }}</h3>
-                            <span class="profile-card__year">{{ item.year }}</span>
+                       <div class="profile-card__body">
+                        <h3 class="profile-card__title">{{ item.title }}</h3>
+                        <div class="profile-card__meta">
+                        <span class="profile-card__year">{{ item.year }}</span>
+                        {% for genre in item.genre.all|slice:":1" %}
+                        <span class="profile-card__genre">{{ genre.name }}</span>
+                        {% endfor %}
+                            </div>
                         </div>
                     </a>
                 {% endfor %}

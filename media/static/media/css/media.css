@@ -1,0 +1,212 @@
+/* ===== Секції каталогу ===== */
+.media-section {
+    margin-bottom: 50px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 20px;
+}
+
+.section-label {
+    font-size: 0.75rem;
+    letter-spacing: 1.5px;
+    color: #71717a;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.section-header h2 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0;
+}
+
+.view-all {
+    color: #a29bfe;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.view-all:hover {
+    color: #6c5ce7;
+    text-decoration: underline;
+}
+
+/* ===== Горизонтальна прокрутка ===== */
+.media-scroll-container {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding-bottom: 15px;
+}
+
+.media-scroll-container::-webkit-scrollbar {
+    height: 6px;
+}
+
+.media-scroll-container::-webkit-scrollbar-track {
+    background: #18181c;
+    border-radius: 4px;
+}
+
+.media-scroll-container::-webkit-scrollbar-thumb {
+    background: #3f3f4e;
+    border-radius: 4px;
+}
+
+.media-scroll-container::-webkit-scrollbar-thumb:hover {
+    background: #6c5ce7;
+}
+
+.media-scroll-container > .media-item-card {
+    flex: 0 0 200px;
+    width: 200px;
+}
+
+/* ===== Сітка (рекомендації та сторінки списків) ===== */
+.media-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+/* ===== Картка медіа ===== */
+.media-card {
+    background-color: #18181c;
+    border: 1px solid #282830;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.media-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* Постер */
+.media-poster {
+    height: 270px;
+    width: 100%;
+    object-fit: cover;
+    background-color: #121215;
+}
+
+.media-poster-placeholder {
+    height: 270px;
+    width: 100%;
+    background-color: #121215;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #484856;
+    font-size: 2rem;
+}
+
+/* Вміст картки */
+.media-card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 12px 14px 14px;
+}
+
+.media-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin: 0 0 8px 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.media-card-meta {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    overflow: hidden;
+}
+
+.media-year {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--search-muted, #8b8b9c);
+}
+
+.media-card-meta .genre-tag {
+    background: #2a2a2a;
+    color: #e1e1e6;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+}
+
+/* Кнопка на картці */
+.media-btn {
+    display: block;
+    margin-top: auto;
+    border: none;
+    text-decoration: none;
+    color: inherit;
+    background: #2a2a35;
+    border-radius: 8px;
+    padding: 8px 0;
+    text-align: center;
+    transition: background 0.2s;
+}
+
+.media-btn:hover {
+    background: #3a3a48;
+}
+
+.empty-text {
+    color: #71717a;
+    font-size: 1rem;
+    margin: 0;
+}
+
+/* ===== Пагінація (сторінки списків) ===== */
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 48px;
+}
+
+.pagination__link {
+    padding: 10px 20px;
+    background: #1d1d28;
+    border: 1px solid #2a2a38;
+    border-radius: 999px;
+    color: #f1f1f5;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.pagination__link:hover {
+    background: #2a2a38;
+}
+
+.pagination__current {
+    color: #8b8b9c;
+    font-size: 0.95rem;
+}

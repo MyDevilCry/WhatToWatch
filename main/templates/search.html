@@ -22,9 +22,14 @@
                             {% endif %}
                         </div>
                         <div class="search-card__body">
-                            <h2 class="search-card__title">{{ media.title }}</h2>
-                            <p class="search-card__year">{{ media.year }}</p>
-                        </div>
+                <h2 class="search-card__title">{{ media.title }}</h2>
+                <div class="search-card__meta">
+                    <span class="search-card__year">{{ media.year }}</span>
+                {% for genre in media.genre.all|slice:":1" %}
+                    <span class="search-card__genre">{{ genre.name }}</span>
+                {% endfor %}
+                </div>
+            </div>
                     </a>
                 {% endfor %}
             </div>

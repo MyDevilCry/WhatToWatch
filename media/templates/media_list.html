@@ -3,48 +3,49 @@
 {% block title %}Усі фільми — WhatToWatch{% endblock %}
 
 {% block content %}
-<main class="catalog">
-    <header class="catalog__head">
-        <p class="catalog__eyebrow">Collection</p>
-        <h1 class="catalog__title">{{title}}</h1>
-    </header>
-    <div class="catalog__grid">
-        {% for media in media_list %}
-            <a href="{% url 'media:media_details' media.slug %}" class="movie-card">
-                <div class="movie-card__poster">
-                    {% if media.cover_image %}
-                        <img class="movie-card__img" src="{{ media.cover_image.url }}" alt="{{ movie.title }}" loading="lazy">
-                    {% else %}
-                        <div class="movie-card__placeholder">
-                            <i class="bi bi-film"></i>
-                        </div>
-                    {% endif %}
-                    {% if movie.year %}
-                        <span class="movie-card__badge">{{ media.year }}</span>
-                    {% endif %}
+<main class="container">
+    <div class="section-header">
+        <div>
+            <p class="section-label">Collection</p>
+            <h2>{{ title|default:"Каталог" }}</h2>
+        </div>
+    </div>
+
+    <div class="media-grid">
+        {% for media in page_obj %}
+            <div class="media-card">
+                {% if media.cover_image %}
+                    <img src="{{ media.cover_image.url }}" class="media-poster" alt="{{ media.title }}">
+                {% else %}
+                    <div class="media-poster-placeholder"><i class="bi bi-image"></i></div>
+                {% endif %}
+                <div class="media-card-body">
+                    <h5 class="media-title" title="{{ media.title }}">{{ media.title }}</h5>
+                    <div class="media-card-meta">
+                        <span class="media-year">{{ media.year }}</span>
+                        {% for genre in media.genre.all|slice:":1" %}
+                            <span class="genre-tag">{{ genre.name }}</span>
+                        {% endfor %}
+                    </div>
+                    <a href="{% url 'media:media_details' media.slug %}" class="media-btn">Детальніше</a>
                 </div>
-                <div class="movie-card__body">
-                    <h2 class="movie-card__title">{{ media.title }}</h2>
-                </div>
-            </a>
-        {% empty %}
-            <div class="catalog__empty">
-                <i class="bi bi-film catalog__empty-icon"></i>
-                <p>There are no movies yet.</p>
             </div>
+        {% empty %}
+            <p class="empty-text">Поки що тут порожньо.</p>
         {% endfor %}
     </div>
 
-    {% if is_paginated %}
-        <nav class="pagination" aria-label="Сторінки">
+    {% if page_obj.has_other_pages %}
+        <nav class="pagination">
             {% if page_obj.has_previous %}
-                <a class="pagination__link" href="?page={{ page_obj.previous_page_number }}">← Back</a>
+                <a class="pagination__link" href="?page={{ page_obj.previous_page_number }}">← Назад</a>
             {% endif %}
             <span class="pagination__current">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
             {% if page_obj.has_next %}
-                <a class="pagination__link" href="?page={{ page_obj.next_page_number }}">Next →</a>
+                <a class="pagination__link" href="?page={{ page_obj.next_page_number }}">Далі →</a>
             {% endif %}
         </nav>
     {% endif %}
 </main>
+
 {% endblock %}

@@ -10,9 +10,9 @@ class MainView(TemplateView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        movies = list(Movie.objects.order_by("?")[:10])
-        series = list(Series.objects.order_by("?")[:10])
-        anime = list(Anime.objects.order_by("?")[:10])
+        movies = list(Movie.objects.optimized().order_by("?")[:10])
+        series = list(Series.objects.optimized().order_by("?")[:10])
+        anime = list(Anime.objects.optimized().order_by("?")[:10])
         all_media = movies + series + anime
         random.shuffle(all_media)
 
