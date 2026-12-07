@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+<main class="container">
+    <section class="error-page">
+        <p class="section-label">Error 404</p>
+        <h1 class="error-page__title">Сторінку не знайдено</h1>
+        <p class="error-page__text">
+            Схоже, такої сторінки не існує, або вона була видалена.
+        </p>
+        <div class="error-page__actions">
+            <a href="{% url 'main:main' %}" class="media-btn error-page__btn">На головну</a>
+            <a href="javascript:history.back()" class="media-btn error-page__btn">Назад</a>
+        </div>
+    </section>
+</main>
+{% endblock %}
