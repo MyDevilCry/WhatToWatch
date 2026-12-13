@@ -15,7 +15,7 @@ def media_cover_path(instance, filename):
 
 class MediaQuerySet(models.QuerySet):
     def optimized(self):
-        return self.prefetch_related("genre","country","favorite")
+        return self.prefetch_related("genre")
 
 MediaManager = models.Manager.from_queryset(MediaQuerySet)
 
