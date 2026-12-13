@@ -48,7 +48,7 @@ class Country(models.Model):
 
 
 
-class BaseModel(models.Model):
+class BaseMedia(models.Model):
     slug = models.SlugField(max_length=250, unique=True, db_index=True)
     title = models.CharField(
         max_length=100, verbose_name="Назва", db_index=True

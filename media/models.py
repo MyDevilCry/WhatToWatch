@@ -1,6 +1,6 @@
 from django.contrib.contenttypes.fields import GenericRelation
 from django.db import models
-from main.models import BaseModel, MediaManager, Season
+from main.models import BaseMedia, MediaManager, Season
 from main.services import fetch_movie_data_from_tmdb, fetch_anime_data_from_kitsu
 
 
@@ -9,7 +9,7 @@ class MediaStatus(models.TextChoices):
     ONGOING = "ongoing", "ongoing"
 
 
-class Series(BaseModel):
+class Series(BaseMedia):
     status = models.CharField(max_length=20, choices=MediaStatus.choices, default='released',
                               verbose_name='Viewing Status')
     seasons = GenericRelation(Season, related_query_name='series_set')
@@ -35,7 +35,7 @@ class Series(BaseModel):
 
 
 
-class Anime(BaseModel):
+class Anime(BaseMedia):
     class AnimeType(models.TextChoices):
         Multi = "Multi", "Multi"
         Feature = "Feature", "Feature"
@@ -63,7 +63,7 @@ class Anime(BaseModel):
         return self.title
 
 
-class Movie(BaseModel):
+class Movie(BaseMedia):
     duration_minutes = models.PositiveIntegerField(verbose_name="Тривалість (хв)", blank=True, null=True)
 
     objects = MediaManager()
