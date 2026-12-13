@@ -1,18 +1,13 @@
-import os
-
+from django.conf import settings
 import requests
-from dotenv import load_dotenv
-
-load_dotenv()
 
 
 def fetch_movie_data_from_tmdb(title,year=None):
-    tmdb_api_key = os.getenv("TMDB_API_KEY")
     urls = [
         ("movie","https://api.themoviedb.org/3/search/movie"),
     ("tv","https://api.themoviedb.org/3/search/tv")
     ]
-    params = {"api_key": tmdb_api_key, "query": title,"year": year}
+    params = {"api_key": settings.TMDB_API_KEY, "query": title,"year": year}
 
     for media_type, url in urls:
         try:
@@ -32,9 +27,8 @@ def fetch_movie_data_from_tmdb(title,year=None):
     return None
 
 def fetch_credits_data_from_tmdb(tmdb_id,media_type):
-    tmdb_api_key = os.getenv("TMDB_API_KEY")
     url = f"https://api.themoviedb.org/3/{media_type}/{tmdb_id}/credits"
-    params = {"api_key": tmdb_api_key}
+    params = {"api_key": settings.TMDB_API_KEY}
 
     try:
         response = requests.get(url,params=params,timeout=10)

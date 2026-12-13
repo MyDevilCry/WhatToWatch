@@ -1,16 +1,19 @@
-
-
+import os
 from pathlib import Path
 
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
-SECRET_KEY = 'django-insecure-%q6u!vb812f4pqztkh%$#r5+6!vbve$giy19&*m@i31ryo)_3e'
+SECRET_KEY = os.getenv("SECRET_KEY")
+TMDB_API_KEY = os.getenv("TMDB_API_KEY")
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG =  os.getenv("DEBUG","False") == "True"
 
 ALLOWED_HOSTS = ["127.0.0.1", "localhost"]
 
