@@ -75,11 +75,14 @@ class BaseMedia(models.Model):
     class Meta:
         abstract = True
 
+    def tmdb_type(self):
+        raise NotImplementedError("Define tmdb_type() in the child model")
+
     def fill_credits(self):
 
         if self.is_fetched:
             return None
-        found = fetch_movie_data_from_tmdb(self.title,self.year)
+        found = fetch_movie_data_from_tmdb(self.title,self.tmdb_type(),self.year)
         if not found:
             return None
         tmdb = found['id']

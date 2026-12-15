@@ -2,29 +2,38 @@ from django.conf import settings
 import requests
 
 
-def fetch_movie_data_from_tmdb(title,year=None):
-    urls = [
-        ("movie","https://api.themoviedb.org/3/search/movie"),
-    ("tv","https://api.themoviedb.org/3/search/tv")
-    ]
-    params = {"api_key": settings.TMDB_API_KEY, "query": title,"year": year}
+def fetch_movie_data_from_tmdb(title,media_type,year=None):
+    tmdb_search = {
+    "movie": ("https://api.themoviedb.org/3/search/movie" , "primary_release_year"),
+    "tv" : ("https://api.themoviedb.org/3/search/tv", "first_air_date_year"),
+    }
 
-    for media_type, url in urls:
-        try:
-            response = requests.get(url, params=params,timeout=10)
-            status_code = response.status_code
-            if status_code == 200:
-                data = response.json()
-            else:
-               continue
-        except requests.exceptions.RequestException as e:
-            print(e)
-            continue
-        results = data.get("results") or []
-        if results:
-            movie_info = results[0]
-            return {"description": movie_info.get("overview"),"id": movie_info.get("id"),"media_type": media_type}
+
+    params = {"api_key": settings.TMDB_API_KEY, "query": title,}
+    url, year_param = tmdb_search[media_type]
+    if year:
+        params[year_param]=year
+
+    try:
+        response = requests.get(url, params=params, timeout=10)
+        status_code = response.status_code
+        if not status_code == 200:
+            return None
+        data = response.json()
+    except requests.exceptions.RequestException as e:
+        print(e)
+        return None
+    results = data.get("results") or []
+    if results:
+        first = results[0]
+        return {
+            "description": first.get("overview"),
+            "id": first.get("id"),
+            "media_type": media_type,
+        }
     return None
+
+
 
 def fetch_credits_data_from_tmdb(tmdb_id,media_type):
     url = f"https://api.themoviedb.org/3/{media_type}/{tmdb_id}/credits"
