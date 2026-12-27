@@ -43,7 +43,7 @@ class SeriesAdmin(admin.ModelAdmin):
 
     def save_related(self, request, form, formsets, change):
         super().save_related(request, form, formsets, change)
-        if not form.instance.fill_credits:
+        if not form.instance.is_fetched:
             form.instance.fill_credits()
 
 
@@ -62,7 +62,7 @@ class MovieAdmin(admin.ModelAdmin):
 
     def save_related(self, request, form, formsets, change):
         super().save_related(request, form, formsets, change)
-        if not form.instance.fill_credits:
+        if not form.instance.is_fetched:
             form.instance.fill_credits()
 
 
@@ -80,7 +80,7 @@ class AnimeAdmin(admin.ModelAdmin):
 
     def save_related(self, request, form, formsets, change):
         super().save_related(request, form, formsets, change)
-        if not form.instance.fill_credits:
+        if not form.instance.is_fetched:
             form.instance.fill_credits()
 
     class Media:
