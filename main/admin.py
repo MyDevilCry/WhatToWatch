@@ -43,7 +43,10 @@ class SeriesAdmin(admin.ModelAdmin):
 
     def save_related(self, request, form, formsets, change):
         super().save_related(request, form, formsets, change)
-        form.instance.fill_credits()
+        if not form.instance.fill_credits:
+            form.instance.fill_credits()
+
+
 
 
 @admin.register(Movie)
@@ -59,7 +62,8 @@ class MovieAdmin(admin.ModelAdmin):
 
     def save_related(self, request, form, formsets, change):
         super().save_related(request, form, formsets, change)
-        form.instance.fill_credits()
+        if not form.instance.fill_credits:
+            form.instance.fill_credits()
 
 
 @admin.register(Anime)
@@ -76,7 +80,8 @@ class AnimeAdmin(admin.ModelAdmin):
 
     def save_related(self, request, form, formsets, change):
         super().save_related(request, form, formsets, change)
-        form.instance.fill_credits()
+        if not form.instance.fill_credits:
+            form.instance.fill_credits()
 
     class Media:
         js = ('js/anime_toggle.js',)
