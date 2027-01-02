@@ -3,14 +3,16 @@ from typing import ClassVar
 from django.contrib import admin
 from django.contrib.contenttypes.admin import GenericTabularInline
 
-from main.models import Genre, Season, Country, Person
+from main.models import Country, Genre, Person, Season
 from media.models import Anime, Movie, Series
+
 
 class SeasonInLine(GenericTabularInline):
     model = Season
-    ct_field = 'content_type'
-    ct_fk_field = 'object_id'
+    ct_field = "content_type"
+    ct_fk_field = "object_id"
     extra = 1
+
 
 @admin.register(Person)
 class PersonAdmin(admin.ModelAdmin):
@@ -21,6 +23,7 @@ class PersonAdmin(admin.ModelAdmin):
 class GenreAdmin(admin.ModelAdmin):
     search_fields = ("name",)
     prepopulated_fields = {"slug": ("name",)}
+
 
 @admin.register(Country)
 class CountryAdmin(admin.ModelAdmin):
@@ -35,7 +38,6 @@ class SeriesAdmin(admin.ModelAdmin):
         "title",
         "slug",
         "year",
-
     )
     prepopulated_fields: ClassVar[dict[str, tuple[str, ...]]] = {"slug": ("title",)}
     search_fields = ("title",)
@@ -45,8 +47,6 @@ class SeriesAdmin(admin.ModelAdmin):
         super().save_related(request, form, formsets, change)
         if not form.instance.is_fetched:
             form.instance.fill_credits()
-
-
 
 
 @admin.register(Movie)
@@ -84,4 +84,4 @@ class AnimeAdmin(admin.ModelAdmin):
             form.instance.fill_credits()
 
     class Media:
-        js = ('js/anime_toggle.js',)
+        js = ("js/anime_toggle.js",)

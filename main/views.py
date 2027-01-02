@@ -21,6 +21,3 @@ class MainView(TemplateView):
         context["Anime"] = Anime.objects.optimized().order_by("?")[:10]
         context["random_media"] = all_media[:10]
         return context
-
-
-

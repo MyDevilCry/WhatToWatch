@@ -7,13 +7,14 @@ class CustomUserCreationForm(UserCreationForm):
     class Meta(UserCreationForm.Meta):
         model = get_user_model()
 
+
 class ProfileUpdateAvatarForm(forms.ModelForm):
     class Meta:
         model = get_user_model()
-        fields = ('image',)
+        fields = ("image",)
+
 
 class ProfileUpdateForm(forms.ModelForm):
     class Meta:
         model = get_user_model()
-        fields = ('username', 'bio')
-
+        fields = ("username", "bio")
